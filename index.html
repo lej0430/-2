@@ -233,7 +233,7 @@
       font-weight: 700;
       padding: 5px 11px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       background: var(--badge-warn-bg);
       color: var(--badge-warn-text);
     }
@@ -297,7 +297,7 @@
       color: #92400e;
     }
 
-    /* 미디어학적 관점: 광고 표현 및 정보 배치 분석 */
+    /* 광고 정보 전달 방식 분석 */
     .media-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -307,17 +307,47 @@
     }
 
     .media-box h3 {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: #0f172a;
       margin-bottom: 10px;
+    }
+
+    .media-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .media-row {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .media-row-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .media-row-desc {
+      font-size: 0.79rem;
+      color: #4b5563;
+      margin-top: 2px;
     }
 
     .compare-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     @media (max-width: 520px) {
@@ -360,496 +390,9 @@
       color: #4b5563;
     }
 
-    .media-points {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.82rem;
+    .layout-note {
+      font-size: 0.79rem;
       color: #334155;
-    }
-
-    .media-points li::before {
-      content: "• ";
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .checklist-box {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-
-    .checklist-box h3 {
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: #1f2937;
-    }
-
-    .checklist-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.84rem;
-      padding: 8px 0;
-      border-bottom: 1px solid #eceff2;
-    }
-
-    .checklist-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .checklist-meta {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .pill-check {
-      background: var(--badge-ok-bg);
-      color: var(--badge-ok-text);
-    }
-
-    .pill-unknown {
-      background: var(--badge-warn-bg);
-      color: var(--badge-warn-text);
-    }
-
-    .official-links {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .btn-outline {
-      display: block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      border: 1px solid #d1d5db;
-      background: #fff;
-      color: #1f2937;
-      font-size: 0.9rem;
-      font-weight: 700;
-      padding: 11px 14px;
-      border-radius: 12px;
-      transition: background 0.15s ease;
-    }
-
-    .btn-outline.highlight {
-      border-color: var(--primary);
-      background: #f0fdf4;
-      color: var(--primary);
-    }
-
-    .btn-outline:hover {
-      background: #f3f4f6;
-    }
-
-    .btn-outline.highlight:hover {
-      background: #dcfce7;
-    }
-
-    .disclaimer {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 12px;
-      line-height: 1.5;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1>해외직구 안전정보 확인</h1>
-      <p>상품 광고에서 강조되는 정보와 소비자가 추가로 확인해야 할 안전정보를 구분해 보여줍니다.</p>
-    </header>
-
-    <!-- 01. 상품 정보 입력 -->
-    <section class="card">
-      <span class="step-label">01. 상품 정보 입력</span>
-      <h2 class="card-title">제품군과 상품 정보를 입력해 주세요</h2>
-
-      <div class="example-bar">
-        <span>발표 시연용 예시:</span>
-        <button type="button" class="btn-chip" onclick="loadExample('diet')">건강기능식품 예시</button>
-        <button type="button" class="btn-chip" onclick="loadExample('deodorizer')">Temu 냉장고 탈취제</button>
-        <button type="button" class="btn-chip" onclick="loadExample('spray')">Temu 차량용 스프레이</button>
-      </div>
-
-      <div class="field">
-        <label>제품군 선택</label>
-        <div class="category-group">
-          <button type="button" id="cat-health" class="category-btn active" onclick="selectCategory('health')">
-            건강기능식품
-          </button>
-          <button type="button" id="cat-chemical" class="category-btn" onclick="selectCategory('chemical')">
-            생활화학제품
-          </button>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="productName">상품명 입력</label>
-        <input type="text" id="productName" placeholder="예: 해외 직구 체중 감량 보조제 A / 레몬향 냉장고 탈취제" />
-      </div>
-
-      <div class="field">
-        <label for="productInfo">광고 문구 및 성분·표시 정보 입력</label>
-        <textarea id="productInfo" placeholder="상품 페이지에 적힌 광고 표현(예: 단기간 체중 감량, 식물 유래 성분, 무독성 등)과 성분·주의사항 정보를 붙여넣으세요."></textarea>
-      </div>
-
-      <button type="button" class="btn-primary" onclick="analyzeProduct()">입력 정보 분석하기</button>
-    </section>
-
-    <!-- 02. 소비자용 분석 결과 -->
-    <section id="resultCard" class="card result-hidden">
-      <span class="step-label">02. 소비자용 분석 결과</span>
-
-      <div class="result-header">
-        <div id="resultIcon" class="icon-circle">💊</div>
-        <div>
-          <div id="resultName" class="product-title">상품명</div>
-          <div id="resultSub" class="product-sub">제품군 · 광고 위험 신호 및 정보 구조 분석</div>
-        </div>
-      </div>
-
-      <div id="overallBadge" class="status-badge">추가 정보 확인 필요</div>
-      <div id="categoryNotice" class="category-notice result-hidden"></div>
-
-      <div class="result-list">
-        <div class="result-item">
-          <div class="result-item-icon">⚠️</div>
-          <div>
-            <div class="result-item-title">성분 정보</div>
-            <div id="ingredientDesc" class="result-item-desc">-</div>
-          </div>
-        </div>
-
-        <div class="result-item">
-          <div class="result-item-icon">📢</div>
-          <div>
-            <div class="result-item-title">광고 검토</div>
-            <div id="adReviewDesc" class="result-item-desc">-</div>
-            <div id="riskTags" class="tag-list"></div>
-          </div>
-        </div>
-
-        <div class="result-item">
-          <div class="result-item-icon">📋</div>
-          <div>
-            <div class="result-item-title">성분 정보 확인 상태 (공식 검사정보 확인 여부)</div>
-            <div id="safetyDesc" class="result-item-desc">
-              공식 검사 결과가 확보되지 않아 실제 위해성분 함유 여부나 법적 부적합 여부는 판단할 수 없습니다. 위해성분 관련 추가 확인이 필요합니다.
-            </div>
-          </div>
-        </div>
-
-        <div class="result-item">
-          <div class="result-item-icon">🛡️</div>
-          <div>
-            <div class="result-item-title">판매자·표시 정보</div>
-            <div id="sellerDesc" class="result-item-desc">-</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 미디어학적 관점: 광고 표현 및 정보 배치 분석 -->
-      <div class="media-box">
-        <h3>광고 표현 및 정보 배치 분석 (미디어학적 관점)</h3>
-        <div class="compare-grid">
-          <div class="compare-card emphasize">
-            <div class="compare-label">광고에서 강조된 정보</div>
-            <div id="mediaEmphasizeTitle" class="compare-value">-</div>
-            <div id="mediaEmphasizeDesc" class="compare-sub">-</div>
-          </div>
-          <div class="compare-card verify">
-            <div class="compare-label">추가로 확인할 정보</div>
-            <div id="mediaVerifyTitle" class="compare-value">-</div>
-            <div id="mediaVerifyDesc" class="compare-sub">-</div>
-          </div>
-        </div>
-        <ul id="mediaPoints" class="media-points"></ul>
-      </div>
-
-      <div class="checklist-box">
-        <h3 id="checklistTitle">제품군별 안전 체크리스트</h3>
-        <div id="checklistItems"></div>
-      </div>
-
-      <div class="official-links">
-        <a
-          class="btn-outline highlight"
-          href="https://impfood.mfds.go.kr/CFBBB01F01"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          해외직구식품 올바로 바로가기 (차단 원료·위해식품 확인)
-        </a>
-        <a
-          class="btn-outline"
-          href="https://www.foodsafetykorea.go.kr/portal/board/board.do?menu_grp=MENU_NEW04&menu_no=2710"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          식품안전나라 공식 위해식품 정보 확인
-        </a>
-        <a
-          class="btn-outline"
-          href="https://ecolife.me.go.kr/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          초록누리 생활환경안전정보 확인
-        </a>
-      </div>
-    </section>
-
-    <p class="disclaimer">
-      본 웹페이지는 제품의 안전성을 직접 판정하는 시스템이 아니라, 상품 광고에서 강조되는 정보와 소비자가 추가로 확인해야 할 안전정보를 구분해 제공하는 소비자 정보 전달 도구입니다.<br />
-      실제 유해 성분 검출이나 법적 부적합 판정을 수행하지 않으며, 최종 확인은 공식 기관 자료를 이용해 주세요.
-    </p>
-  </div>
-
-  <script>
-    let currentCategory = "health";
-
-    const EXAMPLES = {
-      diet: {
-        category: "health",
-        name: "해외 직구 체중 감량 보조제 A (예시)",
-        info: "단기간 체중 감량 효과! 100% 천연 식물 유래 성분, 부작용 없음. 일부 성분 상세 함량 미표시."
-      },
-      deodorizer: {
-        category: "chemical",
-        name: "레몬향 냉장고 탈취제 3개입 (Temu 사례)",
-        info: "레몬향, 식물 유래 성분 함유, 젤타입, 냄새 케어. 구체적인 성분표 및 함량 정보는 상품 설명에 미기재."
-      },
-      spray: {
-        category: "chemical",
-        name: "차량용 방향 스프레이 55mL (Temu 사례)",
-        info: "ABS 소재, 향료 함유. 안전정보 경고: 피부 알레르기 반응을 일으킬 수 있음."
-      }
-    };
-
-    const RISK_RULES = {
-      health: [
-        { word: "단기간", msg: "단기간 효과를 강조하는 주장은 객관적·과학적 근거 확인이 필요합니다." },
-        { word: "체중 감량", msg: "체중 감량 효과 주장은 인정된 기능성 및 근거 자료 확인이 필요합니다." },
-        { word: "다이어트", msg: "기능성·효능을 오인하게 할 수 있어 공식 근거 확인이 필요합니다." },
-        { word: "치료", msg: "질병 치료·예방처럼 보이게 하는 표현은 주의가 필요합니다." },
-        { word: "부작용 없음", msg: "개인차나 섭취 조건과 무관하게 안전을 단정하는 표현인지 검토가 필요합니다." },
-        { word: "100%", msg: "포괄적 강조 표현이므로 구체적인 근거와 조건 확인이 필요합니다." },
-        { word: "무해", msg: "전체 안전성을 단정하기 어려워 객관적 근거 확인이 필요합니다." },
-        { word: "식물 유래", msg: "원료 유래 특성만으로 완제품의 안전성이 자동으로 입증되지는 않습니다." }
-      ],
-      chemical: [
-        { word: "식물 유래", msg: "식물에서 유래했다는 사실만으로 제품 전체가 무해하다고 판단할 수 없습니다." },
-        { word: "무독성", msg: "오해 가능성이 높은 표현으로 객관적 시험·표시 근거 확인이 필요합니다." },
-        { word: "완전 무해", msg: "제품 전체의 무해성을 단정하는 표현이므로 근거 확인이 필요합니다." },
-        { word: "100% 친환경", msg: "구체적인 범위와 객관적 근거 자료를 확인해야 합니다." },
-        { word: "친환경", msg: "어떤 기준에 따른 표현인지 추가 확인이 필요합니다." },
-        { word: "안전", msg: "단순 강조 표현만으로 안전성이 입증되지 않으므로 성분·주의사항 확인이 필요합니다." }
-      ]
-    };
-
-    const CHECKLIST_RULES = {
-      health: [
-        {
-          label: "의약품 성분 혼입 확인",
-          desc: "국내 반입 차단 성분 및 부정물질 관련 공식 목록 대조 필요",
-          keywords: ["차단 성분", "부정물질", "의약품", "올바로"]
-        },
-        {
-          label: "기능성 과장 표현 검토",
-          desc: "단기간 효과, 질병 치료 암시 등 과학적 근거가 부족한 표현 여부",
-          keywords: ["식약처", "기능성 인정", "임상", "근거"]
-        },
-        {
-          label: "성분 및 함량 표시",
-          desc: "원료명과 실제 함량이 구체적으로 공개되어 있는지 확인",
-          keywords: ["함량", "mg", "g", "성분표", "전성분"]
-        },
-        {
-          label: "섭취 안전정보 확인",
-          desc: "권장 섭취량, 주의사항, 알레르기 유발 정보 표시 여부",
-          keywords: ["섭취", "주의사항", "경고", "알레르기"]
-        }
-      ],
-      chemical: [
-        {
-          label: "성분 명칭 및 함량 정보 확인",
-          desc: "전성분 또는 주요 화학물질·향료 정보 공개 여부",
-          keywords: ["성분표", "함량", "전성분", "향료"]
-        },
-        {
-          label: "사용상 주의사항 및 경고 문구",
-          desc: "알레르기·피부 자극·흡입 등 주의사항 노출 여부",
-          keywords: ["주의사항", "경고", "알레르기", "피부", "흡입"]
-        },
-        {
-          label: "안전·친환경 주장에 대한 객관적 근거",
-          desc: "시험성적서·신고·승인 등 주장과 근거의 일치 여부",
-          keywords: ["시험성적서", "신고", "승인", "인증"]
-        },
-        {
-          label: "제조사·판매자 및 용도 정보",
-          desc: "제품 용도, 재질 및 판매자 안전관리 정보 확인",
-          keywords: ["제조사", "판매자", "용도", "소재", "abs"]
-        }
-      ]
-    };
-
-    function selectCategory(cat) {
-      currentCategory = cat;
-      document.getElementById("cat-health").classList.toggle("active", cat === "health");
-      document.getElementById("cat-chemical").classList.toggle("active", cat === "chemical");
-    }
-
-    function loadExample(key) {
-      const ex = EXAMPLES[key];
-      if (!ex) return;
-      selectCategory(ex.category);
-      document.getElementById("productName").value = ex.name;
-      document.getElementById("productInfo").value = ex.info;
-      analyzeProduct();
-    }
-
-    function analyzeProduct() {
-      const name = document.getElementById("productName").value.trim() || "이름 미입력 상품";
-      const info = document.getElementById("productInfo").value.trim();
-      const lowerInfo = info.toLowerCase();
-
-      const isHealth = currentCategory === "health";
-      const catLabel = isHealth ? "건강기능식품(해외직구 건강 관련 식품)" : "생활화학제품";
-      document.getElementById("resultIcon").textContent = isHealth ? "💊" : "🧴";
-      document.getElementById("resultName").textContent = name;
-      document.getElementById("resultSub").textContent = `${catLabel} · 광고 위험 신호 및 정보 구조 분석`;
-
-      // 건강기능식품 제품 유형 확인 안내
-      const categoryNotice = document.getElementById("categoryNotice");
-      if (isHealth) {
-        categoryNotice.classList.remove("result-hidden");
-        categoryNotice.textContent =
-          "안내: 해외직구 건강 관련 식품은 국내에서 인정된 건강기능식품과 동일한 지위를 갖는다고 단정할 수 없으므로, 제품 유형과 국내 반입 차단 성분을 먼저 확인해야 합니다.";
-      } else {
-        categoryNotice.classList.add("result-hidden");
-      }
-
-      // 위험 표현 탐지
-      const rules = RISK_RULES[currentCategory];
-      const matchedRisks = rules.filter((r) => lowerInfo.includes(r.word.toLowerCase()));
-
-      const adReviewDesc = document.getElementById("adReviewDesc");
-      const riskTags = document.getElementById("riskTags");
-      riskTags.innerHTML = "";
-
-      if (matchedRisks.length > 0) {
-        adReviewDesc.textContent = matchedRisks[0].msg;
-        matchedRisks.forEach((r) => {
-          const span = document.createElement("span");
-          span.className = "risk-tag";
-          span.textContent = `탐지: ${r.word}`;
-          riskTags.appendChild(span);
-        });
-      } else if (info.length > 0) {
-        adReviewDesc.textContent = "등록된 주요 위험 키워드는 탐지되지 않았으나, 광고 주장의 객관적 근거 자료를 함께 확인하세요.";
-      } else {
-        adReviewDesc.textContent = "입력된 광고 문구가 없어 표현 검토를 진행할 수 없습니다.";
-      }
-
-      // 성분 정보 안내
-      const hasAmount = /함량|mg|ml|성분표|전성분/.test(lowerInfo);
-      document.getElementById("ingredientDesc").textContent = hasAmount
-        ? "일부 성분·용량 관련 단어가 확인되었습니다. 실제 전체 성분표와 정확한 함량 여부를 추가 확인하세요."
-        : "일부 성분의 정확한 명칭이나 함량 정보가 충분히 공개되지 않았습니다.";
-
-      // 경고/판매자 정보 안내
-      const hasWarning = /경고|알레르기|주의사항|부작용/.test(lowerInfo);
-      document.getElementById("sellerDesc").textContent = hasWarning
-        ? "주의·경고 관련 문구가 포함되어 있습니다. 성분 시험성적서 및 판매자 안전관리 정보도 함께 확인하세요."
-        : "성분 시험성적서 및 판매자의 안전관리 정보 공개 여부를 추가 확인해야 합니다.";
-
-      // 미디어학적 관점: 강조 정보 vs 확인할 정보
-      const emphasizedTitle = matchedRisks.length > 0 ? matchedRisks[0].word : "제품 기능·특성 문구";
-      const emphasizedDesc =
-        matchedRisks.length > 0
-          ? "효능·특성을 부각해 소비자의 긍정적 인식을 유도하는 표현입니다."
-          : "상품 설명에 제시된 기본 특성 표현입니다.";
-
-      const verifyTitle = isHealth
-        ? hasWarning ? "반입 차단 성분 및 함량" : "섭취 주의사항·차단 성분"
-        : hasWarning ? "전체 성분표 및 근거 자료" : "사용상 주의사항·성분표";
-      const verifyDesc = hasWarning
-        ? "경고 문구는 확인되나 객관적 근거와 세부 성분 정보가 충분한지 확인이 필요합니다."
-        : "광고에서 주의정보가 충분히 노출되는지 별도 확인이 필요합니다.";
-
-      document.getElementById("mediaEmphasizeTitle").textContent = emphasizedTitle;
-      document.getElementById("mediaEmphasizeDesc").textContent = emphasizedDesc;
-      document.getElementById("mediaVerifyTitle").textContent = verifyTitle;
-      document.getElementById("mediaVerifyDesc").textContent = verifyDesc;
-
-      const mediaPoints = document.getElementById("mediaPoints");
-      mediaPoints.innerHTML = "";
-      [
-        `효능·특성 강조 여부: ${matchedRisks.length > 0 ? `감지됨 (${matchedRisks.length}개 키워드)` : "특이 강조 키워드 미감지"}`,
-        `주의정보 노출 여부: ${hasWarning ? "주의·경고 관련 문구 포함" : "입력 텍스트 내 주의정보 미확인"}`,
-        "객관적 근거: 공개된 시험성적서·인증 자료가 충분한지 별도 확인 필요",
-        "정보 구조: 강조 표현 대비 안전정보가 축소·생략되지 않았는지 점검 필요"
-      ].forEach((text) => {
-        const li = document.createElement("li");
-        li.textContent = text;
-        mediaPoints.appendChild(li);
-      });
-
-      // 체크리스트 렌더링
-      document.getElementById("checklistTitle").textContent = `${isHealth ? "건강기능식품" : "생활화학제품"} 전용 체크리스트`;
-      const checklistContainer = document.getElementById("checklistItems");
-      checklistContainer.innerHTML = "";
-
-      CHECKLIST_RULES[currentCategory].forEach((item) => {
-        const found = item.keywords.some((kw) => lowerInfo.includes(kw.toLowerCase()));
-        const row = document.createElement("div");
-        row.className = "checklist-item";
-
-        const left = document.createElement("div");
-        const labelEl = document.createElement("span");
-        labelEl.textContent = item.label;
-        const metaEl = document.createElement("span");
-        metaEl.className = "checklist-meta";
-        metaEl.textContent = item.desc;
-        left.appendChild(labelEl);
-        left.appendChild(metaEl);
-
-        const pill = document.createElement("span");
-        pill.className = `pill ${found ? "pill-check" : "pill-unknown"}`;
-        pill.textContent = found ? "문구 확인됨" : "추가 확인 필요";
-
-        row.appendChild(left);
-        row.appendChild(pill);
-        checklistContainer.appendChild(row);
-      });
-
-      const resultCard = document.getElementById("resultCard");
-      resultCard.classList.remove("result-hidden");
-      resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-  </script>
-</body>
-</html>
+      background: #f1f5f9;
+      padding: 8px 11px;
+      border-radius:
